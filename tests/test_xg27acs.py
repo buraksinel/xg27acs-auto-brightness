@@ -7927,6 +7927,27 @@ class ElectronUygulamaOyunAlgilamaTestleri(unittest.TestCase):
         # Var olmayan PID ile gerçek EnumWindows taraması hata vermeden False döner
         self.assertFalse(f(0x7FFFFFF0, "olmayan_uygulama_xyz.exe"))
 
+    def test_14_ilk_calistirmada_ayarlar_json_tum_varsayilanlarla_olusur(self):
+        """İlk çalıştırmada ayarlar.json yoksa tüm varsayılan ayarlarla oluşturulur."""
+        import i18n
+        yeni_yol = os.path.join(self.gecici_dizin, "ilk_ayarlar.json")
+        self.assertFalse(os.path.exists(yeni_yol))
+        with patch.dict(os.environ, {"XG27ACS_SETTINGS_PATH": yeni_yol}):
+            app = self.MODUL.ParlaklikOtomasyonu()
+        self.assertTrue(os.path.isfile(yeni_yol))
+        with open(yeni_yol, "r", encoding="utf-8") as f:
+            kayitli = json.load(f)
+        for anahtar in i18n.VARSAYILAN_AYARLAR:
+            self.assertIn(anahtar, kayitli)
+        # Kısmi ayar_kaydet çağrısı da diğer varsayılan ayarları korur
+        yeni_yol2 = os.path.join(self.gecici_dizin, "kismi_ayarlar.json")
+        self.assertTrue(i18n.ayar_kaydet({"dil": "en"}, dosya_yolu=yeni_yol2))
+        with open(yeni_yol2, "r", encoding="utf-8") as f:
+            kayitli2 = json.load(f)
+        self.assertEqual(kayitli2["dil"], "en")
+        self.assertIn("koordinatlar", kayitli2)
+        self.assertIn("oyun_beyaz_liste", kayitli2)
+
 
 import ctypes.wintypes  # noqa: E402
 wintypes_DWORD = ctypes.wintypes.DWORD
