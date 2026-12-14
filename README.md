@@ -54,7 +54,7 @@ Monitör parlaklığını manuel olarak sürekli ayarlama ihtiyacını ortadan k
 
 1. **Depoyu klonlayın:**
    ```bash
-   git clone https://github.com/<kullanici-adi>/xg27acs-auto-brightness.git
+   git clone https://github.com/buraksinel/xg27acs-auto-brightness.git
    cd xg27acs-auto-brightness
    ```
 
