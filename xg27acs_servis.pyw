@@ -784,6 +784,8 @@ class ParlaklikOtomasyonu(IkonCiziciMixin, OnizlemeGuiMixin):
         self.son_kisayol_ikon_yolu = None
         self.ikon = None
         self.ayarlar_yolu = ayarlar_dosya_yolu()
+        if self.ayarlar_yolu and not os.path.isfile(self.ayarlar_yolu):
+            ayar_kaydet(VARSAYILAN_AYARLAR, dosya_yolu=self.ayarlar_yolu)
         self.ayarlar = ayar_oku(self.ayarlar_yolu)
         self.dil = self.ayarlar.get("dil", VARSAYILAN_DIL)
         self.oyun_beyaz_liste = self.ayarlar.get("oyun_beyaz_liste", [])

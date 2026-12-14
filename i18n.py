@@ -3,6 +3,7 @@ XG27ACS Akıllı Parlaklık — Dil ve Çeviri Altyapısı (TR / EN)
 Kullanıcı ayarlarını (ayarlar.json) okur/yazar ve metinleri çevirir.
 """
 
+import copy
 import json
 import os
 import sys
@@ -705,7 +706,7 @@ def ayar_oku(dosya_yolu=None):
     """ayarlar.json dosyasından ayarları okur. Dosya yoksa veya bozuksa güvenli varsayılanları döndürür."""
     with _AYAR_DOSYA_KILIDI:
         hedef = dosya_yolu or ayarlar_dosya_yolu()
-        varsayilan = dict(VARSAYILAN_AYARLAR)
+        varsayilan = copy.deepcopy(VARSAYILAN_AYARLAR)
         if not hedef or not os.path.isfile(hedef):
             return varsayilan
         try:
@@ -737,15 +738,15 @@ def ayar_kaydet(ayarlar_dict, dosya_yolu=None):
             klasor = os.path.dirname(os.path.abspath(hedef))
             if klasor:
                 os.makedirs(klasor, exist_ok=True)
-            mevcut = {}
+            mevcut = copy.deepcopy(VARSAYILAN_AYARLAR)
             if os.path.isfile(hedef):
                 try:
                     with open(hedef, "r", encoding="utf-8") as f:
-                        mevcut = json.load(f)
-                    if not isinstance(mevcut, dict):
-                        mevcut = {}
+                        okunan = json.load(f)
+                    if isinstance(okunan, dict):
+                        mevcut.update(okunan)
                 except Exception:
-                    mevcut = {}
+                    pass
             mevcut.update(ayarlar_dict)
             gecici = f"{hedef}.{os.getpid()}.{threading.get_ident()}.{time.time_ns()}.tmp"
             with open(gecici, "w", encoding="utf-8") as f:
