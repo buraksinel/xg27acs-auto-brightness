@@ -1,0 +1,40 @@
+# Kullanıcı ayarları ve yerel çalışma durumu
+ayarlar.json
+
+# Log ve geçici dosyalar
+*.log
+*.log.*
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+# Python önbellek ve derleme artıkları
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# Sanal ortamlar ve paketleme çıktıları
+.venv/
+venv/
+env/
+build/
+dist/
+*.spec
+
+# Yedek ve geliştirme test dosyaları
+yedek_*
+yedek_arsiv/
+xg27acs_servis - test.pyw
+
+# Çalışma zamanında otomatik üretilen ikon önbellekleri
+ikonlar/png_256/
+ikonlar/ico/
+
+# İşletim sistemi dosyaları
+Thumbs.db
+Desktop.ini
+.DS_Store
